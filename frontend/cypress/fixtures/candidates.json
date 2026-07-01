@@ -1,0 +1,30 @@
+[
+  {
+    "fullName": "Jane Smith",
+    "currentInterviewStep": "Initial Screening",
+    "candidateId": 1,
+    "applicationId": 10,
+    "averageScore": 3
+  },
+  {
+    "fullName": "Carlos Garcia",
+    "currentInterviewStep": "Technical Interview",
+    "candidateId": 2,
+    "applicationId": 11,
+    "averageScore": 4
+  },
+  {
+    "fullName": "Alice Wong",
+    "currentInterviewStep": "Technical Interview",
+    "candidateId": 3,
+    "applicationId": 12,
+    "averageScore": 2
+  },
+  {
+    "fullName": "Brian Adams",
+    "currentInterviewStep": "Manager Interview",
+    "candidateId": 4,
+    "applicationId": 13,
+    "averageScore": 5
+  }
+]

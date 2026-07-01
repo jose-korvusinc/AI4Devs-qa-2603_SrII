@@ -1,0 +1,29 @@
+Feature: Position details page (/positions/:id)
+  As a recruiter
+  I want to see a position's title, its interview pipeline, and the candidates in each stage
+  So that I can track where each candidate stands for that role
+
+  Background:
+    Given the backend endpoint "GET /positions/1/interviewFlow" is stubbed with the fixture "interviewFlow.json"
+    And the backend endpoint "GET /positions/1/candidates" is stubbed with the fixture "candidates.json"
+    And I visit the page "/positions/1"
+    And both stubbed requests have completed
+
+  Scenario: Position title matches the position_id requested
+    Given the interview flow fixture exposes the field "positionName"
+    When the page finishes loading
+    Then the main heading "h2" should display exactly the value of "positionName" from the fixture
+
+  Scenario: Each column corresponds to an interview step of the position
+    Given the interview flow fixture exposes a list of "interviewSteps"
+    When the page finishes loading
+    Then the number of stage columns rendered should equal the number of steps in the fixture
+    And each stage column header, in order, should display the "name" of the step at the same index
+
+  Scenario: Each column shows its candidates with the correct state
+    Given the candidates fixture lists candidates with "fullName", "currentInterviewStep" and "averageScore"
+    When the page finishes loading
+    Then for every candidate in the fixture:
+      | check                                                                                            |
+      | the candidate's "fullName" appears inside the column whose header matches "currentInterviewStep" |
+      | that candidate's card renders exactly "averageScore" rating dots (elements with aria-label="rating") |
